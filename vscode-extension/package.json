@@ -1,0 +1,47 @@
+{
+  "name": "ai-bug-explainer-extension",
+  "displayName": "AI Bug Explainer",
+  "description": "Analyze selected code and error text with line-level fix highlights.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiBugExplainer.analyzeSelection",
+        "title": "AI Bug Explainer: Analyze Selected Code + Error"
+      },
+      {
+        "command": "aiBugExplainer.applyLatestFix",
+        "title": "AI Bug Explainer: Apply Latest Fixed Code"
+      },
+      {
+        "command": "aiBugExplainer.clearHighlights",
+        "title": "AI Bug Explainer: Clear Highlights"
+      }
+    ],
+    "configuration": {
+      "title": "AI Bug Explainer",
+      "properties": {
+        "aiBugExplainer.apiBaseUrl": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "Backend base URL for AI Bug Explainer API."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "vsce": "^2.15.0"
+  }
+}
